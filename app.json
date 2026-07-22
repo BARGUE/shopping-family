@@ -18,6 +18,12 @@
     },
     "android": {
       "package": "com.toncompte.coursesapp"
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "e8b3d822-2c48-4d67-8f75-f49da51060d6"
+      }
     }
   }
 }
