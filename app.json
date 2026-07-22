@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Liste de Courses",
+    "slug": "shopping-family",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "scheme": "coursesapp",
+    "newArchEnabled": true,
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-asset"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.toncompte.coursesapp"
+    },
+    "android": {
+      "package": "com.toncompte.coursesapp"
+    }
+  }
+}
