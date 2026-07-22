@@ -1,30 +1,16 @@
-// L'URL diffère entre clé Free (se termine par ":fx") et clé Pro
-function getBaseUrl(apiKey: string) {
-  return apiKey.endsWith(':fx')
-    ? 'https://api-free.deepl.com'
-    : 'https://api.deepl.com';
-}
+import { proxyBaseUrl } from './proxy';
 
-function apiKeyOrThrow(): string {
-  const key = process.env.EXPO_PUBLIC_DEEPL_API_KEY;
-  if (!key) {
-    throw new Error(
-      "Clé API DeepL manquante. Ajoute EXPO_PUBLIC_DEEPL_API_KEY dans le fichier .env, puis relance le serveur."
-    );
-  }
-  return key;
-}
+// On passe par le proxy Worker : la clé DeepL et le choix de l'endpoint
+// (Free vs Pro) sont gérés côté serveur, jamais dans le bundle.
+const BASE_URL = `${proxyBaseUrl()}/deepl`;
 
 // Traduit plusieurs textes en un seul appel (économise le quota + plus rapide)
 export async function translateBatch(texts: string[]): Promise<string[]> {
   if (texts.length === 0) return [];
-  const apiKey = apiKeyOrThrow();
-  const baseUrl = getBaseUrl(apiKey);
 
-  const res = await fetch(`${baseUrl}/v2/translate`, {
+  const res = await fetch(`${BASE_URL}/v2/translate`, {
     method: 'POST',
     headers: {
-      Authorization: `DeepL-Auth-Key ${apiKey}`,
       'Content-Type': 'application/x-www-form-urlencoded',
     },
     body: new URLSearchParams([

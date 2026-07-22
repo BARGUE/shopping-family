@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shopping-family-proxy",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-07-22",
+  "observability": {
+    "enabled": true,
+    "logs": { "head_sampling_rate": 1 }
+  },
+  "vars": {
+    // Origine autorisée pour le CORS. "*" convient pour une app mobile / usage perso.
+    // Pour verrouiller la version web, mets l'URL de ton site : "https://mon-app.example".
+    "ALLOWED_ORIGIN": "*"
+  }
+  // Les clés API sont des SECRETS, pas des vars. Ne les mets JAMAIS ici. Utilise :
+  //   npx wrangler secret put SPOONACULAR_API_KEY
+  //   npx wrangler secret put DEEPL_API_KEY
+  //   npx wrangler secret put PROXY_ACCESS_TOKEN   (optionnel)
+}

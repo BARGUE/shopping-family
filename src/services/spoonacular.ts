@@ -1,16 +1,9 @@
 import type { RawRecipe } from '../types';
+import { proxyBaseUrl } from './proxy';
 
-const BASE_URL = 'https://api.spoonacular.com';
-
-function apiKeyOrThrow(): string {
-  const key = process.env.EXPO_PUBLIC_SPOONACULAR_API_KEY;
-  if (!key) {
-    throw new Error(
-      "Clé API Spoonacular manquante. Ajoute EXPO_PUBLIC_SPOONACULAR_API_KEY dans le fichier .env, puis relance le serveur."
-    );
-  }
-  return key;
-}
+// On tape sur le proxy Cloudflare Worker, jamais directement sur Spoonacular :
+// la clé API vit côté serveur et n'est pas embarquée dans le bundle.
+const BASE_URL = `${proxyBaseUrl()}/spoonacular`;
 
 // Transforme les codes d'erreur Spoonacular en messages clairs.
 function throwIfNotOk(res: Response): void {
@@ -22,15 +15,14 @@ function throwIfNotOk(res: Response): void {
     );
   }
   if (res.status === 401) {
-    throw new Error('Clé API Spoonacular invalide. Vérifie EXPO_PUBLIC_SPOONACULAR_API_KEY.');
+    throw new Error('Clé API Spoonacular invalide côté proxy. Vérifie le secret SPOONACULAR_API_KEY du Worker.');
   }
   throw new Error(`Erreur Spoonacular (${res.status})`);
 }
 
 // Recherche de recettes par mot-clé (ex: "poulet", en anglais côté API)
 export async function searchRecipes(query: string, number = 10): Promise<RawRecipe[]> {
-  const apiKey = apiKeyOrThrow();
-  const url = `${BASE_URL}/recipes/complexSearch?apiKey=${apiKey}&query=${encodeURIComponent(
+  const url = `${BASE_URL}/recipes/complexSearch?query=${encodeURIComponent(
     query
   )}&number=${number}&addRecipeInformation=true&fillIngredients=true`;
   const res = await fetch(url);
@@ -41,9 +33,8 @@ export async function searchRecipes(query: string, number = 10): Promise<RawReci
 
 // Recettes aléatoires — pratique pour générer un planning rapidement
 export async function getRandomRecipes(number = 10, tags?: string): Promise<RawRecipe[]> {
-  const apiKey = apiKeyOrThrow();
   const tagsParam = tags ? `&tags=${encodeURIComponent(tags)}` : '';
-  const url = `${BASE_URL}/recipes/random?apiKey=${apiKey}&number=${number}${tagsParam}`;
+  const url = `${BASE_URL}/recipes/random?number=${number}${tagsParam}`;
   const res = await fetch(url);
   throwIfNotOk(res);
   const data = await res.json();
@@ -66,9 +57,7 @@ export async function searchRecipesWithFilters(
   number = 10,
   filters: RecipeFilters = {}
 ): Promise<RawRecipe[]> {
-  const apiKey = apiKeyOrThrow();
   const params = new URLSearchParams({
-    apiKey,
     number: String(number),
     sort: 'random',
     addRecipeInformation: 'true',
@@ -87,8 +76,7 @@ export async function searchRecipesWithFilters(
 
 // Détail complet d'une recette (avec tous les ingrédients)
 export async function getRecipeInformation(id: number): Promise<RawRecipe> {
-  const apiKey = apiKeyOrThrow();
-  const url = `${BASE_URL}/recipes/${id}/information?apiKey=${apiKey}`;
+  const url = `${BASE_URL}/recipes/${id}/information`;
   const res = await fetch(url);
   throwIfNotOk(res);
   const data = await res.json();

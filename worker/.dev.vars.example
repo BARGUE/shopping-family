@@ -1,0 +1,8 @@
+# Secrets pour `wrangler dev` (dev local du Worker uniquement).
+# Copie ce fichier en ".dev.vars" et renseigne tes clés. Ce fichier est gitignoré.
+# En production, ces valeurs sont posées via `npx wrangler secret put <NOM>`.
+
+SPOONACULAR_API_KEY=
+DEEPL_API_KEY=
+# Optionnel : jeton partagé pour limiter l'accès au proxy.
+# PROXY_ACCESS_TOKEN=

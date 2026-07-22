@@ -19,8 +19,18 @@ Scanne le QR code avec l'app Expo Go (Android/iOS) ou lance un simulateur.
 2. **DeepL** : https://www.deepl.com/pro-api
    → Choisis "API Free", 500 000 caractères/mois gratuits. Ta clé se termine par `:fx`.
 
-Une fois l'app lancée, va dans l'onglet **Réglages** pour coller les deux clés.
-Elles sont stockées uniquement sur ton téléphone via `expo-secure-store`.
+### Les clés ne vivent PAS dans l'app
+
+Pour éviter que les clés se retrouvent en clair dans le bundle (elles seraient
+extractibles par n'importe qui), l'app passe par un **proxy Cloudflare Worker**
+qui détient les clés côté serveur. Voir [worker/README.md](worker/README.md) pour
+le mettre en place (dev local en 2 min, déploiement gratuit).
+
+Côté app, une seule variable dans `.env` (copie depuis `.env.example`) :
+
+```
+EXPO_PUBLIC_API_PROXY_URL=http://localhost:8787   # ou l'URL déployée
+```
 
 ## Comment ça marche
 
