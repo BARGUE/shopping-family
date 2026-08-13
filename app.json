@@ -22,8 +22,15 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "e8b3d822-2c48-4d67-8f75-f49da51060d6"
+        "projectId": "a3599c81-3b03-47f4-b466-9fa6d210899a"
       }
+    },
+    "owner": "maylvin",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/a3599c81-3b03-47f4-b466-9fa6d210899a"
     }
   }
 }
